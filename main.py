@@ -13,13 +13,14 @@ import sys
 
 SIZE_LIMIT = 1_048_576
 SIDE_LIMIT = 1024
+READ_CHUNK = 1 << 20  # bytes read per pass while hashing
 
 
 def file_sha256(path):
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
         while True:
-            chunk = handle.read(1 << 20)
+            chunk = handle.read(READ_CHUNK)
             if not chunk:
                 break
             digest.update(chunk)
